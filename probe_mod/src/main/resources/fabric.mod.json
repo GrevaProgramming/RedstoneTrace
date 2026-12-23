@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "redstonetrace-probe",
+  "version": "1.0.0",
+  "name": "RedstoneTrace Probe",
+  "description": "Zero-overhead in-game frame phase, GPU timestamp, HUD, and slow-tick telemetry probe for RedstoneTrace.",
+  "environment": "client",
+  "mixins": [
+    "redstonetrace-probe.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1"
+  }
+}

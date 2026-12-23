@@ -1,0 +1,22 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.valinor.probe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientMixin",
+    "GameRendererMixin",
+    "LayeredDrawerMixin",
+    "RenderSystemMixin",
+    "IrisShadowMixin",
+    "IrisCompositeMixin",
+    "SodiumTerrainMixin",
+    "WorldRendererEntityMixin",
+    "ParticleManagerMixin",
+    "DistantHorizonsLodMixin",
+    "SuperResolutionUpscaleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
