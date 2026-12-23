@@ -2118,7 +2118,7 @@ class IssueCandidateEngine:
                     supporting_evidence=[f"ETW CSwitch max_wait={max_wait_etw:.1f} ms, ReadyThread max_delay={max_ready_etw:.1f} ms."],
                     contradicting_evidence=[],
                     configuration_evidence=sched,
-                    recommended_fix="If ReadyThread delays are high, cap Distant Horizons `numberOfThreads` and ensure background apps aren't competing for P-cores; if off-CPU waits dominate, check GPU fence/VSync/swap.",
+                    recommended_fix="If ReadyThread delays are high, cap Distant Horizons `numberOfThreads` and ensure background apps aren't competing for primary CPU cores; if off-CPU waits dominate, check GPU fence/VSync/swap.",
                     verification_status="ETW_CSWITCH_MEASURED",
                     measurement_limitations=["CSwitch/ReadyThread aggregates across target PID threads."]
                 ))

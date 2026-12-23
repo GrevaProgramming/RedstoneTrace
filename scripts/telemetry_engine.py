@@ -1763,8 +1763,18 @@ class DiagnosticAnalyzer:
             busy_indicators.append(f"Render thread active ({render_th_val}%)")
         if server_th_val is not None and server_th_val >= 70.0:
             busy_indicators.append(f"Server thread active ({server_th_val}%)")
+        topo = sample.get('topology') or {}
+        if 'is_hybrid' in topo:
+            is_hybrid = bool(topo.get('is_hybrid'))
+        else:
+            is_hybrid = sample.get('e_cores_avg') is not None
+        cpu_cores_label = "P-Cores" if is_hybrid else "CPU cores"
+
         if p_avg is not None and p_avg >= 75.0:
-            busy_indicators.append(f"CPU Performance cores active (P-Cores avg: {p_avg}%)")
+            if is_hybrid:
+                busy_indicators.append(f"CPU Performance cores active (P-Cores avg: {p_avg}%)")
+            else:
+                busy_indicators.append(f"CPU cores active (avg: {p_avg}%)")
 
         factor = "UNKNOWN / INSUFFICIENT CORRELATION"
         confidence = "UNKNOWN"
@@ -1793,7 +1803,7 @@ class DiagnosticAnalyzer:
             bar_pct = 90
             evidence.append(f"Sustained high GPU 3D load (avg {gpu_3d}%) observed across consecutive samples.")
             evidence.append(f"Render thread has substantial headroom ({render_th_val}%), proving CPU is waiting on GPU completion.")
-            evidence.append("P-Cores are not saturated, ruling out primary CPU starvation.")
+            evidence.append(f"{cpu_cores_label} are not saturated, ruling out primary CPU starvation.")
         elif gpu_valid and gpu_3d >= 85.0 and render_th_val is not None and render_th_val < 70.0:
             factor = "GPU WORKLOAD SUSPECTED"
             confidence = "MEDIUM"
